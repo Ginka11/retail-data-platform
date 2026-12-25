@@ -1,0 +1,12 @@
+services:
+  spark:
+    image: quay.io/jupyter/pyspark-notebook:spark-4.0.1
+    working_dir: /home/jovyan/work
+    volumes:
+      - ./work:/home/jovyan/work
+    environment:
+      SPARK_LOCAL_IP: "127.0.0.1"
+      SPARK_SUBMIT_OPTS: "-XX:ActiveProcessorCount=2 -Dspark.ui.enabled=false -Dspark.sql.shuffle.partitions=2"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    command: ["python", "-u", "/home/jovyan/work/final/run_final.py"]
